@@ -1,0 +1,513 @@
+/* =========================================================
+   KiteGlobalKG — Contact Page
+   ========================================================= */
+
+:root {
+  --brand: #003580;
+  --brand-dark: #00265c;
+  --accent: #ff6b35;
+  --text: #1f2937;
+  --muted: #6b7280;
+  --border: #e8edf3;
+  --soft: #f4f7fb;
+  --white: #ffffff;
+  --shadow: 0 20px 55px rgba(0, 35, 90, 0.12);
+  --radius: 18px;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: "Segoe UI", Arial, sans-serif;
+  color: var(--text);
+  background: var(--soft);
+  line-height: 1.5;
+}
+
+a {
+  color: inherit;
+}
+
+.main-content {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  min-height: calc(100vh - 68px);
+}
+
+/* ---------- Left panel ---------- */
+
+.left {
+  position: relative;
+  isolation: isolate;
+  min-height: 620px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(3rem, 7vw, 7rem);
+  color: var(--white);
+  background:
+    linear-gradient(135deg, rgba(0, 20, 55, 0.88), rgba(0, 53, 128, 0.58)),
+    url("https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=1600&q=85")
+    center / cover no-repeat;
+  overflow: hidden;
+}
+
+.left::after {
+  content: "";
+  position: absolute;
+  width: 260px;
+  height: 260px;
+  right: -90px;
+  bottom: -100px;
+  border: 55px solid rgba(255, 107, 53, 0.18);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.left::before {
+  content: "";
+  position: absolute;
+  top: 32px;
+  left: clamp(3rem, 7vw, 7rem);
+  width: 54px;
+  height: 4px;
+  border-radius: 10px;
+  background: var(--accent);
+}
+
+.left h1 {
+  max-width: 620px;
+  margin-bottom: 1.25rem;
+  font-size: clamp(2.5rem, 5vw, 4.7rem);
+  font-weight: 750;
+  line-height: 1.05;
+  letter-spacing: -2px;
+}
+
+.left p {
+  max-width: 500px;
+  color: rgba(255, 255, 255, 0.82);
+  font-size: clamp(1rem, 1.5vw, 1.15rem);
+}
+
+/* ---------- Right panel ---------- */
+
+.right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2rem, 5vw, 5rem);
+  background: var(--white);
+}
+
+.card {
+  width: min(100%, 540px);
+  padding: clamp(2rem, 4vw, 3rem);
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  animation: fadeInUp 0.55s ease both;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.card h2 {
+  margin-bottom: 0.35rem;
+  color: var(--brand);
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  line-height: 1.2;
+}
+
+.subheading {
+  margin-bottom: 1.6rem;
+  padding-bottom: 1.35rem;
+  color: var(--muted);
+  font-size: 0.92rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* ---------- Section headings ---------- */
+
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 1.45rem 0 0.9rem;
+  color: #8792a2;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+}
+
+.section-divider::before,
+.section-divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+.section-divider:first-of-type {
+  margin-top: 0;
+}
+
+/* ---------- Email cards ---------- */
+
+.email-cards {
+  display: grid;
+  gap: 10px;
+}
+
+.email-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  padding: 13px 14px;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
+  background: linear-gradient(135deg, #f7faff, #fff);
+  border: 1px solid #dce6f3;
+  border-radius: 14px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+}
+
+.email-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(135deg, var(--brand), #0b5cc9);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.email-card:hover,
+.email-card:focus-visible {
+  transform: translateY(-3px);
+  border-color: transparent;
+  box-shadow: 0 12px 28px rgba(0, 53, 128, 0.22);
+  outline: none;
+}
+
+.email-card:hover::before,
+.email-card:focus-visible::before {
+  opacity: 1;
+}
+
+.email-icon {
+  flex: 0 0 42px;
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  color: var(--white);
+  background: linear-gradient(135deg, var(--brand), #0b5cc9);
+  border-radius: 11px;
+  box-shadow: 0 5px 12px rgba(0, 53, 128, 0.2);
+  transition: background 0.22s ease;
+}
+
+.email-info {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.email-label {
+  margin-bottom: 2px;
+  color: #52739f;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.email-addr {
+  overflow: hidden;
+  color: #17375f;
+  font-size: 0.91rem;
+  font-weight: 650;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.email-arrow {
+  margin-left: auto;
+  color: #8aa5c7;
+  font-size: 0.8rem;
+  transition: transform 0.22s ease, color 0.22s ease;
+}
+
+.email-card:hover .email-label,
+.email-card:hover .email-addr,
+.email-card:hover .email-arrow,
+.email-card:focus-visible .email-label,
+.email-card:focus-visible .email-addr,
+.email-card:focus-visible .email-arrow {
+  color: var(--white);
+}
+
+.email-card:hover .email-arrow,
+.email-card:focus-visible .email-arrow {
+  transform: translateX(3px);
+}
+
+.email-card:hover .email-icon,
+.email-card:focus-visible .email-icon {
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: none;
+}
+
+/* ---------- Phone ---------- */
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 0 0 0.45rem;
+}
+
+.contact-icon {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  color: var(--brand);
+  background: #edf4fc;
+  border-radius: 10px;
+}
+
+.contact-item a {
+  color: #263b56;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.contact-item a:hover {
+  color: var(--brand);
+  text-decoration: underline;
+}
+
+/* ---------- Offices ---------- */
+
+.location-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.location-tag {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  padding: 11px 12px;
+  overflow: hidden;
+  background: #f8fafc;
+  border: 1px solid #e3eaf2;
+  border-radius: 13px;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.location-tag::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(135deg, var(--brand), #0b5cc9);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.location-tag:hover {
+  transform: translateY(-2px);
+  border-color: transparent;
+  box-shadow: 0 8px 20px rgba(0, 53, 128, 0.18);
+}
+
+.location-tag:hover::after {
+  opacity: 1;
+}
+
+.loc-flag {
+  flex: 0 0 auto;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.loc-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.2;
+}
+
+.loc-name {
+  overflow: hidden;
+  color: #18385e;
+  font-size: 0.8rem;
+  font-weight: 750;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.loc-pin {
+  margin-top: 2px;
+  color: #7890ad;
+  font-size: 0.66rem;
+  font-weight: 500;
+}
+
+.location-tag:hover .loc-name,
+.location-tag:hover .loc-pin {
+  color: var(--white);
+}
+
+/* ---------- Social ---------- */
+
+.social {
+  display: flex;
+  justify-content: center;
+  gap: 9px;
+  margin-top: 1.6rem;
+}
+
+.social a {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  color: var(--brand);
+  background: #edf4fc;
+  border-radius: 50%;
+  text-decoration: none;
+  transition: transform 0.22s ease, background 0.22s ease, color 0.22s ease;
+}
+
+.social a:hover,
+.social a:focus-visible {
+  color: var(--white);
+  background: var(--brand);
+  transform: translateY(-3px);
+  outline: none;
+}
+
+/* ---------- Footer ---------- */
+
+footer {
+  padding: 1rem 1.5rem;
+  color: #697586;
+  background: #f5f7fa;
+  border-top: 1px solid #e4e9ef;
+  text-align: center;
+  font-size: 0.82rem;
+}
+
+footer span {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 900px) {
+  .main-content {
+    grid-template-columns: 1fr;
+  }
+
+  .left {
+    min-height: 390px;
+    padding: 5rem 2rem 3.5rem;
+  }
+
+  .left::before {
+    left: 2rem;
+  }
+
+  .right {
+    padding: 3rem 1.5rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .left {
+    min-height: 330px;
+    padding: 4.5rem 1.25rem 2.5rem;
+  }
+
+  .left::before {
+    left: 1.25rem;
+    top: 28px;
+  }
+
+  .left h1 {
+    font-size: 2.55rem;
+    letter-spacing: -1px;
+  }
+
+  .right {
+    padding: 1.5rem 0.85rem 2.5rem;
+  }
+
+  .card {
+    padding: 1.5rem 1.1rem;
+    border-radius: 16px;
+    box-shadow: 0 12px 30px rgba(0, 35, 90, 0.1);
+  }
+
+  .location-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .email-addr {
+    font-size: 0.82rem;
+  }
+
+  footer {
+    font-size: 0.76rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
